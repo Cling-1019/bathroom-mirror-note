@@ -1,14 +1,19 @@
-"""One-line note you'd stick on a bathroom mirror (<=140 chars)."""
+"""One warm line to stick on a bathroom mirror."""
+
 import os
 
-LINE = "Morning, love — blue toothpaste, coffee's on, and yes, you're still my favourite decision."
+LINE = (
+    "You survived every worst day so far, your hair is doing its best, "
+    "and nobody is zooming in nearly as much as you think."
+)
 
 
 def main() -> None:
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(LINE)
 
 
 if __name__ == "__main__":
